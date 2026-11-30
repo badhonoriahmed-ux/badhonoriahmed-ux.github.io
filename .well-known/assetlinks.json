@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.badhonoriahmed_ux.twa",
+        "sha256_cert_fingerprints": ["62:07:F7:45:45:D4:D3:D2:8E:20:7B:30:BC:19:1C:AC:44:B6:82:5C:C7:1E:79:35:5B:62:1D:5E:9B:C4:2B:CA"]
+      }
+    }]
