@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E2136E">
+<title>POSM Tracker</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#E2136E;font-family:system-ui,"Noto Sans Bengali",sans-serif;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+  #splash,#offline{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#E2136E;color:#fff;text-align:center;padding:24px;transition:opacity .3s}
+  #splash img{width:96px;height:96px;border-radius:24px}
+  #splash b{font-size:1.4rem}
+  .dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.4;animation:d 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes d{50%{opacity:1}}
+  #offline{display:none}
+  #offline button{border:0;border-radius:12px;background:#fff;color:#B80D57;font:700 1rem system-ui;padding:12px 26px}
+</style>
+</head>
+<body>
+<iframe id="app" title="POSM Tracker" allow="camera; clipboard-write"></iframe>
+<div id="splash"><img src="icons/icon-192.png" alt=""><b>POSM Tracker</b><div class="dots"><i></i><i></i><i></i></div></div>
+<div id="offline"><b style="font-size:1.3rem">ইন্টারনেট নেই</b><span>নেট চালু করে আবার চেষ্টা করুন।<br>No internet. Turn on data and try again.</span><button onclick="location.reload()">আবার চেষ্টা করুন</button></div>
+<script>
+  /* ▼▼ Paste your Apps Script web app link here (Deploy → Manage deployments → Web app URL, ends with /exec) ▼▼ */
+  var APP_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+  /* ▲▲ ------------------------------------------------------------------------------------------ ▲▲ */
+  var f = document.getElementById('app'), sp = document.getElementById('splash'), off = document.getElementById('offline');
+  function start() {
+    if (!navigator.onLine) { off.style.display = 'flex'; sp.style.display = 'none'; return; }
+    f.src = APP_URL;
+    f.onload = function () { sp.style.opacity = 0; setTimeout(function () { sp.style.display = 'none'; }, 300); };
+  }
+  addEventListener('offline', function () { off.style.display = 'flex'; });
+  addEventListener('online', function () { if (off.style.display === 'flex') location.reload(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  start();
+</script>
+</body>
+</html>
