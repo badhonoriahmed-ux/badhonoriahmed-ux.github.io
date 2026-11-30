@@ -10,6 +10,6 @@ self.POSM_FIREBASE = {
     messagingSenderId: '966401180750',
     appId: '1:966401180750:web:77956aad44f33cf133ef1f'
   },
-  vapidKey: 'PASTE'
+  vapidKey: 'BKVNvcIULxXJU1fR3nj5IMzZvVz9aNtAXAkPCpJNAdafJIa-Bhxf_5Hasz_sDytNWugco779lqG_yMrEsIyGEl0'
 };
 self.POSM_FIREBASE.ready = self.POSM_FIREBASE.config.apiKey !== 'PASTE' && self.POSM_FIREBASE.vapidKey !== 'PASTE';
