@@ -3,12 +3,12 @@
    and Project settings → Cloud Messaging → Web Push certificates → "Key pair". */
 self.POSM_FIREBASE = {
   config: {
-    apiKey: 'PASTE',
-    authDomain: 'PASTE',
-    projectId: 'PASTE',
-    storageBucket: 'PASTE',
-    messagingSenderId: 'PASTE',
-    appId: 'PASTE'
+    apiKey: 'AIzaSyDilEUUxQB4HiuUgS7xaQsMZg4sZrkqT-s',
+    authDomain: 'posm-tracker-2a3fa.firebaseapp.com',
+    projectId: 'posm-tracker-2a3fa',
+    storageBucket: 'posm-tracker-2a3fa.firebasestorage.app',
+    messagingSenderId: '966401180750',
+    appId: '1:966401180750:web:77956aad44f33cf133ef1f'
   },
   vapidKey: 'PASTE'
 };
